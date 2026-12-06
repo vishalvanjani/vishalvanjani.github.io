@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishal Vanjani Portfolio</title>
+<meta name="description" content="Vishal Vanjani builds LLM applications, RAG pipelines and Python backends, and measures them with evals. Final-year CSE student at MIT Bengaluru, open to internships from January to June 2027.">
+<meta name="author" content="Vishal Vanjani">
+<link rel="canonical" href="https://vishalvanjani.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vishal Vanjani: AI and software engineering">
+<meta property="og:description" content="LLM applications, RAG pipelines and Python backends, each with the evidence that it works. Open to internships, January to June 2027.">
+<meta property="og:url" content="https://vishalvanjani.github.io/">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312120f'/%3E%3Cpath d='M8 10l5 12 3-7.2L19 22l5-12' fill='none' stroke='%23fbfaf7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Apply a saved theme before first paint. */
+try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Vishal Vanjani","url":"https://vishalvanjani.github.io/","email":"mailto:vanjanivishal007@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"Manipal Institute of Technology, Bengaluru"},"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["Large language model applications","Retrieval-augmented generation","Machine learning","Python backend development"],"sameAs":["https://github.com/vishalvanjani","https://linkedin.com/in/vishal-vanjani"]}
+</script>
+<style>
+@font-face{font-family:"Geist";src:url("assets/geist.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("assets/geist-mono.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  /* Layout and color tokens */
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#12120f; --muted:#5d5c55;
+  --line:#e7e5dd; --line-2:#d0cdc2; --accent:#c93a17; --ok:#177245;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r:12px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d0d0c; --surface:#161614; --ink:#f1f0ea; --muted:#a5a49a;
+    --line:#272723; --line-2:#3d3d36; --accent:#ff7d5c; --ok:#52d190;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d0d0c; --surface:#161614; --ink:#f1f0ea; --muted:#a5a49a;
+  --line:#272723; --line-2:#3d3d36; --accent:#ff7d5c; --ok:#52d190;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+ul,ol{padding:0;list-style:none}
+img,svg{max-width:100%;display:block}
+img{height:auto}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .2s ease,color .2s ease}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+::selection{background:var(--ink);color:var(--bg)}
+[id]{scroll-margin-top:84px}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.label{font:500 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:50}
+.skip:focus{left:16px}
+
+/* Buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:500 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .18s ease,border-color .2s ease,background .2s ease,color .2s ease}
+.btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-sm{height:40px;padding:0 14px;font-size:14px;border-radius:9px}
+.btn-icon{width:40px;padding:0}
+.ext{display:inline-flex;align-items:baseline;gap:5px;font-weight:500}
+.ext::after{content:"\2197";font:400 .82em var(--mono);display:inline-block;transition:transform .2s ease}
+.ext:hover::after{transform:translate(2px,-2px)}
+.tag{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border:1px solid var(--line-2);border-radius:5px;color:var(--muted);white-space:nowrap}
+.tag-live{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+.brand{font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.nav-links{display:flex;gap:28px;font-size:14.5px}
+.nav-links a{color:var(--muted);text-decoration:none}
+.nav-links a:hover{color:var(--ink)}
+.nav-act{display:flex;gap:8px;align-items:center}
+
+/* Hero */
+.hero{padding:84px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr);gap:56px;align-items:end}
+.status{display:inline-flex;align-items:center;gap:10px;font:500 12.5px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ok)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--ok) 0%,transparent)}}
+h1{margin-top:22px;font-size:clamp(40px,6.1vw,74px);line-height:1.02;letter-spacing:-.042em}
+.lede{margin-top:24px;max-width:58ch;font-size:19px;line-height:1.55;color:var(--muted)}
+.lede strong{font-weight:500;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+.cta-links{display:flex;gap:20px;margin-left:10px;font-size:15px}
+.spec{border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.spec > div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:baseline;padding:13px 18px;border-top:1px solid var(--line)}
+.spec > div:first-child{border-top:0}
+.spec dd{font-size:14.5px;line-height:1.45}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:64px;background:var(--line);border-block:1px solid var(--line)}
+.proof > div{background:var(--bg);padding:24px 22px}
+.proof > div:first-child{padding-left:0}
+.proof b{display:block;font:600 31px/1 var(--sans);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.proof span{display:block;margin-top:9px;font-size:14px;line-height:1.45;color:var(--muted)}
+
+/* Sections */
+.sec{padding:92px 0}
+.sec + .sec{border-top:1px solid var(--line)}
+.sec-grid{display:grid;grid-template-columns:168px minmax(0,1fr);gap:40px}
+.rail{position:sticky;top:92px;align-self:start}
+.rail b{display:block;font:500 12px/1.4 var(--mono);color:var(--accent);letter-spacing:.07em}
+h2{font-size:clamp(28px,3.5vw,42px);line-height:1.08;letter-spacing:-.035em}
+.sec-intro{margin-top:16px;max-width:60ch;font-size:17.5px;line-height:1.55;color:var(--muted)}
+
+/* Evidence table */
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:32px}
+.chips .label{margin-right:6px}
+.chip{height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--muted);font:500 14px/1 var(--sans);cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.chip:hover{color:var(--ink);border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{margin-left:auto;font-variant-numeric:tabular-nums}
+.reqs{margin-top:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.req-head,.req{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.55fr) minmax(0,.7fr);gap:28px}
+.req-head{padding:12px 0}
+.req{padding:20px 0;border-top:1px solid var(--line)}
+.req[hidden]{display:none}
+.req-need{font-size:17px;font-weight:500;line-height:1.35;letter-spacing:-.012em}
+.req-proof{font-size:15.5px;line-height:1.55;color:var(--muted)}
+.req-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:15px}
+.verdict{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.verdict p{font-size:17px;max-width:52ch}
+.verdict div{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Projects */
+.proj{padding:48px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{margin-top:40px}
+.proj:last-of-type{padding-bottom:0}
+.proj-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px}
+h3{font-size:clamp(23px,2.5vw,29px);line-height:1.15;letter-spacing:-.028em}
+.proj-one{margin-top:8px;max-width:56ch;font-size:17.5px;line-height:1.5;color:var(--muted)}
+.proj-links{display:flex;gap:20px;font-size:15px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.proj-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;margin-top:34px;align-items:start}
+.block + .block{margin-top:28px}
+h4{margin-bottom:10px;font:500 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.block p,.block li{font-size:15.5px;line-height:1.6}
+.block ul{display:grid;gap:10px}
+.block li{position:relative;padding-left:18px}
+.block li::before{content:"";position:absolute;left:0;top:.78em;width:9px;height:1px;background:var(--muted)}
+.block b{font-weight:500}
+.note{font-size:14px;line-height:1.55;color:var(--muted)}
+.shot{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#f2e8d5}
+figcaption{margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:20px}
+.panel + .panel,.panel + figure,figure + .panel{margin-top:14px}
+.flow{display:flex;flex-wrap:wrap;gap:8px 0;font-size:13.5px;line-height:1.25}
+.flow li{display:flex;align-items:center}
+.flow li:not(:last-child)::after{content:"\2192";padding:0 7px;font-family:var(--mono);color:var(--muted)}
+.flow span{padding:7px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg)}
+.flow .hl{border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent)}
+.flow-note{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:132px minmax(0,1fr) 52px;gap:12px;align-items:center;font-size:14px}
+.bar i{display:block;height:8px;border-radius:99px;background:var(--line)}
+.bar i u{display:block;height:100%;border-radius:99px;background:var(--muted)}
+.bar.hi i u{background:var(--accent)}
+.bar em{font:500 13px var(--mono);font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.stats b{display:block;font:600 22px/1.1 var(--sans);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:18px;height:0;border-top:2px solid var(--ink)}
+.legend .lr i{border-top:2px dashed var(--muted)}
+.legend .lf i{border-top-color:var(--accent)}
+.c-grid{stroke:var(--line);stroke-width:1}
+.c-axis text{fill:var(--muted);font:11.5px var(--mono)}
+.c-axis .c-note{fill:var(--ink)}
+.c-line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.c-p{stroke:var(--ink)} .c-r{stroke:var(--muted);stroke-dasharray:5 4} .c-f{stroke:var(--accent)}
+.c-mark{stroke:var(--line-2);stroke-dasharray:3 3}
+.c-dot-p{fill:var(--ink)} .c-dot-r{fill:var(--muted)} .c-dot-f{fill:var(--accent)}
+.c-dot-p,.c-dot-r,.c-dot-f{stroke:var(--surface);stroke-width:2}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.compare .panel + .panel{margin-top:0}
+.compare p{margin-top:8px;font-size:14.5px;line-height:1.55}
+.compare .bad{color:var(--muted)}
+.compare .good{color:var(--accent)}
+
+/* About, skills, experience, education */
+.about{display:grid;gap:18px;max-width:64ch;margin-top:24px;font-size:17.5px;line-height:1.62}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.ways p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--muted)}
+.ways strong{font-weight:500;font-size:16.5px}
+.rows{margin-top:32px;border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:22px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row-key{font-weight:500;font-size:16.5px;letter-spacing:-.01em}
+.row-key small{display:block;margin-top:5px;font:400 12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.toks{display:flex;flex-wrap:wrap;gap:6px}
+.toks li{font-size:14.5px;line-height:1;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.seen{margin-top:12px;font-size:14px;color:var(--muted)}
+.row h3{font-size:19px;letter-spacing:-.018em}
+.org{margin-top:3px;color:var(--muted);font-size:15.5px}
+.row .block{margin-top:14px}
+.certs{display:grid;gap:8px;font-size:15.5px}
+.certs span{color:var(--muted)}
+
+/* GitHub */
+.repos{margin-top:32px;border-top:1px solid var(--ink)}
+.repo{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:28px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s ease}
+.repo:hover{padding-left:10px}
+.repo-name{display:block;font-weight:500;font-size:17px;letter-spacing:-.012em}
+.repo:hover .repo-name{color:var(--accent)}
+.repo-desc{display:block;margin-top:5px;max-width:62ch;font-size:15px;line-height:1.55;color:var(--muted)}
+.repo-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:400 12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:right}
+.repo-lang{color:var(--ink)}
+.gh-foot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:22px;font-size:15px}
+
+/* Contact */
+.contact h2{font-size:clamp(34px,5vw,60px);letter-spacing:-.042em;line-height:1.02}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:34px}
+.mail a{font-size:clamp(19px,2.5vw,27px);font-weight:500;letter-spacing:-.02em}
+.links{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:26px;font-size:16px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* Motion: content is visible at rest; it eases in the first time it enters the viewport. */
+.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+
+@media (max-width:900px){
+  .nav-links{display:none}
+  .hero{padding-top:56px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .proof{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:48px}
+  .proof > div:nth-child(odd){padding-left:0}
+  .sec{padding:64px 0}
+  .sec-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .rail{position:static;display:flex;gap:10px;align-items:baseline}
+  .req-head{display:none}
+  .req{grid-template-columns:minmax(0,1fr);gap:10px}
+  .req-links{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px}
+  .count{margin-left:0;flex-basis:100%}
+  .proj-body{grid-template-columns:minmax(0,1fr);gap:30px}
+  .ways{grid-template-columns:minmax(0,1fr);gap:20px}
+  .row{grid-template-columns:minmax(0,1fr);gap:12px}
+  .repo{grid-template-columns:minmax(0,1fr);gap:10px}
+  .repo-meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px;text-align:left}
+}
+@media (max-width:520px){
+  .wrap{padding:0 18px}
+  .proof > div{padding:20px 16px}
+  .proof b{font-size:26px}
+  .cta-links{margin-left:0;flex-basis:100%}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .compare{grid-template-columns:minmax(0,1fr)}
+  .bar{grid-template-columns:104px minmax(0,1fr) 46px}
+  .brand{font-size:15px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#evidence">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">Vishal Vanjani</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#evidence">Evidence</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-act">
+      <a class="btn btn-sm" href="Vishal_Vanjani_Resume.pdf" download>Resume</a>
+      <button class="btn btn-sm btn-icon" id="theme" type="button" aria-label="Switch between light and dark theme">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Available for internships, January to June 2027</p>
+        <h1>I build AI systems and measure whether they work.</h1>
+        <p class="lede">I am <strong>Vishal Vanjani</strong>, a final-year Computer Science student at Manipal Institute of Technology, Bengaluru. I build <strong>LLM applications, RAG pipelines and Python backends</strong>, then test them with evals and real data before I call them done.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn" href="Vishal_Vanjani_Resume.pdf" download>Download resume</a>
+          <span class="cta-links"><a class="ext" href="https://github.com/vishalvanjani">GitHub</a><a class="ext" href="https://linkedin.com/in/vishal-vanjani">LinkedIn</a></span>
+        </div>
+      </div>
+      <dl class="spec" aria-label="At a glance">
+        <div><dt class="label">Role</dt><dd>AI, ML or software engineering intern</dd></div>
+        <div><dt class="label">When</dt><dd>January to June 2027, full-time</dd></div>
+        <div><dt class="label">Where</dt><dd>Bengaluru, or remote</dd></div>
+        <div><dt class="label">Degree</dt><dd>B.Tech CSE, minor in AI, class of 2027</dd></div>
+        <div><dt class="label">Focus</dt><dd>LLM apps, RAG, evals, Python backends</dd></div>
+      </dl>
+    </div>
+    <div class="proof" aria-label="Results from my projects">
+      <div><b>5 of 6</b><span>paraphrased searches ranked right by my RAG pipeline. Keyword matching managed 2 of 6.</span></div>
+      <div><b>73.5%</b><span>of churners caught by a model I tuned and deployed as a live app, at 57.9% precision.</span></div>
+      <div><b>30</b><span>automated tests run in CI on every push to my latest project.</span></div>
+      <div><b>10,000+</b><span>records validated for model training during my AI/ML internship.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="evidence">
+  <div class="wrap sec-grid">
+    <div class="rail"><b>01</b><span class="label">Evidence</span></div>
+    <div data-reveal>
+      <h2>What your role needs, and where I have done it.</h2>
+      <p class="sec-intro">You have a list of requirements. This table answers them one at a time, and every row links to the code, the test run or the live app behind the claim.</p>
+      <div class="chips" role="group" aria-label="Filter the evidence by role">
+        <span class="label">Hiring for</span>
+        <button class="chip" type="button" data-role="all" aria-pressed="true">Any role</button>
+        <button class="chip" type="button" data-role="ai" aria-pressed="false">AI engineer</button>
+        <button class="chip" type="button" data-role="ml" aria-pressed="false">ML engineer</button>
+        <button class="chip" type="button" data-role="backend" aria-pressed="false">Python backend</button>
+        <button class="chip" type="button" data-role="swe" aria-pressed="false">Software engineer</button>
+        <span class="label count" id="count" aria-live="polite">11 of 11 rows</span>
+      </div>
+      <div class="reqs" role="list">
+        <div class="req-head" aria-hidden="true"><span class="label">What you need</span><span class="label">Where I have done it</span><span class="label">Proof</span></div>
+<div class="req" role="listitem" data-roles="ai">
+<p class="req-need">LLM applications with structured outputs</p>
+<p class="req-proof">A LangGraph agent calls Gemini for JSON-only grading. A model quote reaches the screen only if that exact text exists in the resume.</p>
+<div class="req-links"><a class="ext" href="https://github.com/vishalvanjani/jd-match-agent">JD Match Agent</a><span class="tag">Code</span></div>
+</div>
+<div class="req" role="listitem" data-roles="ai backend">
+<p class="req-need">RAG and semantic search</p>
+<p class="req-proof">Resume chunks are embedded into pgvector and retrieved once per requirement. Weak evidence triggers a rewritten search before any grade is given.</p>
+<div class="req-links"><a class="ext" href="https://github.com/vishalvanjani/jd-match-agent">JD Match Agent</a><span class="tag">Code</span></div>
+</div>
+<div class="req" role="listitem" data-roles="ai ml">
+<p class="req-need">Evaluating model quality</p>
+<p class="req-proof">A labelled eval set measures retrieval and grading. Embeddings ranked the right passage first for 5 of 6 paraphrased queries, against 2 of 6 for keyword matching.</p>
+<div class="req-links"><a class="ext" href="https://github.com/vishalvanjani/jd-match-agent/tree/main/evals">Eval harness</a><span class="tag">Evals</span></div>
+</div>
+<div class="req" role="listitem" data-roles="ml">
+<p class="req-need">Machine learning from data to decision</p>
+<p class="req-proof">Five models benchmarked on 7,043 customers with stratified 5-fold cross-validation. The tuned XGBoost model catches 73.5% of churners at 57.9% precision.</p>
+<div class="req-links"><a class="ext" href="https://github.com/vishalvanjani/customer-churn-retention-tool">Churn Engine</a><span class="tag">Code</span></div>
+</div>
+<div class="req" role="listitem" data-roles="ai ml backend swe">
+<p class="req-need">Something deployed that people can use</p>
+<p class="req-proof">The churn model runs as a public Streamlit app with per-customer risk drivers and a retention simulator.</p>
+<div class="req-links"><a class="ext" href="https://vishal-churn-retention.streamlit.app/">Open the live app</a><span class="tag tag-live">Live</span></div>
+</div>
+<div class="req" role="listitem" data-roles="backend swe ai">
+<p class="req-need">Python backends and REST APIs</p>
+<p class="req-proof">FastAPI services for resume matching and for stock forecasts, with input validation and health endpoints.</p>
+<div class="req-links"><a class="ext" href="https://github.com/vishalvanjani/jd-match-agent">JD Match Agent</a><a class="ext" href="https://github.com/vishalvanjani/stock-price-predict">Stock Forecasting</a><span class="tag">Code</span></div>
+</div>
+<div class="req" role="listitem" data-roles="backend swe">
+<p class="req-need">SQL and databases</p>
+<p class="req-proof">PostgreSQL with pgvector in JD Match Agent. MySQL queries with JOINs, grouping and aggregates on application data during my internship.</p>
+<div class="req-links"><a class="ext" href="https://github.com/vishalvanjani/jd-match-agent">JD Match Agent</a><span class="tag">Code</span></div>
+</div>
+<div class="req" role="listitem" data-roles="swe backend ai">
+<p class="req-need">Tests and CI</p>
+<p class="req-proof">30 automated tests run on GitHub Actions against a real pgvector database on every push.</p>
+<div class="req-links"><a class="ext" href="https://github.com/vishalvanjani/jd-match-agent/actions">CI runs</a><span class="tag">CI</span></div>
+</div>
+<div class="req" role="listitem" data-roles="ml">
+<p class="req-need">Deep learning on time series</p>
+<p class="req-proof">A TensorFlow LSTM that predicts next-day returns, with a train-only scaler, no shuffling and hard guards on every prediction.</p>
+<div class="req-links"><a class="ext" href="https://github.com/vishalvanjani/stock-price-predict">Stock Forecasting</a><span class="tag">Code</span></div>
+</div>
+<div class="req" role="listitem" data-roles="ml swe backend">
+<p class="req-need">Care with real, messy data</p>
+<p class="req-proof">Validation and consistency checks on 10,000+ records at Teknik Engineers, flagging missing, duplicate and inconsistent entries before model training.</p>
+<div class="req-links"><a href="#experience">Internship</a><span class="tag">Work</span></div>
+</div>
+<div class="req" role="listitem" data-roles="swe">
+<p class="req-need">Range beyond Python</p>
+<p class="req-proof">A TypeScript, React and Express platform with transactional inventory, and a native Android app in Kotlin.</p>
+<div class="req-links"><a class="ext" href="https://github.com/vishalvanjani/Driveline">DriveLine</a><a class="ext" href="https://github.com/vishalvanjani/the-system-solo-fitness">Solo Fitness</a><span class="tag">Code</span></div>
+</div>
+      </div>
+      <div class="verdict">
+        <p>If these rows match your role, the next step is a conversation.</p>
+        <div><a class="btn btn-primary" href="#contact">Get in touch</a><a class="btn" href="#projects">Read the case studies</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="wrap sec-grid">
+    <div class="rail"><b>02</b><span class="label">Projects</span></div>
+    <div>
+      <h2>Three projects, in depth.</h2>
+      <p class="sec-intro">Each one covers the problem, how it is built, the decisions that mattered and what went wrong along the way.</p>
+
+      <article class="proj" data-reveal>
+        <div class="proj-top">
+          <div>
+            <h3>JD Match Agent</h3>
+            <p class="proj-one">An agentic RAG service that ranks resumes against a job post and shows the evidence behind every grade.</p>
+          </div>
+          <div class="proj-links"><a class="ext" href="https://github.com/vishalvanjani/jd-match-agent">GitHub</a><a class="ext" href="https://github.com/vishalvanjani/jd-match-agent/blob/main/docs/demo.gif">Demo</a></div>
+        </div>
+        <ul class="stack" aria-label="Technologies"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">LangGraph</li><li class="tag">PostgreSQL + pgvector</li><li class="tag">Gemini API</li><li class="tag">pytest</li><li class="tag">GitHub Actions</li><li class="tag">Docker</li></ul>
+        <div class="proj-body">
+          <div>
+            <div class="block">
+              <h4>Problem</h4>
+              <p>Resume scanners return a score with no reasons. I wanted a matcher that reads a job post, checks each requirement against the resume, and shows the sentence that earned each grade.</p>
+            </div>
+            <div class="block">
+              <h4>Key decisions</h4>
+              <ul>
+                <li><b>A graph with a retry.</b> The agent is a LangGraph state machine. When the evidence for a requirement is weak, it rewrites the search and tries once more before grading.</li>
+                <li><b>Quotes must exist.</b> A quote from the model is shown only if that exact text is in the resume. Otherwise the app falls back to the best matching sentence, or shows nothing.</li>
+                <li><b>Listed is weaker than shown.</b> A skill that appears only in a skills list earns partial credit until a project or job backs it up.</li>
+                <li><b>Two model providers.</b> A deterministic offline provider runs the tests and CI. Gemini runs the real matches. Both sit behind one interface.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>What went wrong</h4>
+              <ul>
+                <li>The first version looked right on sample data. On real resumes it rewarded skills that were only listed. I added skills-list detection, partial credit and regression tests.</li>
+                <li>Text extracted from PDFs cut quotes mid-sentence. I normalised line wrapping and moved chunk boundaries to line ends.</li>
+                <li>Limits I know about: the eval set is small, and scores move by about 10 points between Gemini runs.</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <figure>
+              <div class="shot"><img src="assets/jd-match-agent.webp" width="880" height="560" alt="JD Match Agent result screen: a score of 76, the requirements it found evidence for, one gap marked in red, and suggested next steps."></div>
+              <figcaption>The result screen on synthetic sample data. Red marks the one requirement with no evidence.</figcaption>
+            </figure>
+            <div class="panel">
+              <h4>Architecture</h4>
+              <ol class="flow"><li><span>Job post</span></li><li><span>Extract requirements</span></li><li><span>Retrieve evidence (pgvector)</span></li><li><span>Grade as JSON</span></li><li><span>Score 0 to 100</span></li><li><span>Recommend, with quotes</span></li></ol>
+              <p class="flow-note">If retrieval comes back weak, the agent rewrites the query and retries once before it grades.</p>
+            </div>
+            <div class="panel">
+              <h4>Result: right passage ranked first, paraphrased queries</h4>
+              <div class="bars">
+                <div class="bar"><span>Keyword matching</span><i><u style="width:33%"></u></i><em>2 of 6</em></div>
+                <div class="bar hi"><span>Embeddings</span><i><u style="width:83%"></u></i><em>5 of 6</em></div>
+              </div>
+              <p class="flow-note">Mean reciprocal rank rose from 0.56 to 0.92. All 30 tests run in CI against a real pgvector database.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-reveal>
+        <div class="proj-top">
+          <div>
+            <h3>Customer Churn &amp; Retention Engine</h3>
+            <p class="proj-one">A churn model that tells a retention team who to call first and why, deployed as a live app.</p>
+          </div>
+          <div class="proj-links"><a class="ext" href="https://vishal-churn-retention.streamlit.app/">Live app</a><a class="ext" href="https://github.com/vishalvanjani/customer-churn-retention-tool">GitHub</a></div>
+        </div>
+        <ul class="stack" aria-label="Technologies"><li class="tag">Python</li><li class="tag">XGBoost</li><li class="tag">scikit-learn</li><li class="tag">pandas</li><li class="tag">Streamlit</li></ul>
+        <div class="proj-body">
+          <div>
+            <div class="block">
+              <h4>Problem</h4>
+              <p>A churn score alone does not tell a retention team what to do. This tool ranks customers by risk, shows what is driving each customer's risk, and simulates which offer would lower it.</p>
+            </div>
+            <div class="block">
+              <h4>Key decisions</h4>
+              <ul>
+                <li><b>Recall before accuracy.</b> Gradient Boosting had the best accuracy of five models (80%) and caught only half the churners. Missing a churner costs more than one unneeded offer, so I optimised for the churn class.</li>
+                <li><b>The threshold is a business lever.</b> Moving it from 0.50 to 0.595 raised precision from 51.5% to 57.9% for about 7 points of recall.</li>
+                <li><b>Explanations per customer.</b> XGBoost tree contributions are added back up to the original features, so each score comes with its drivers.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>What went wrong</h4>
+              <ul>
+                <li>The results moved with the XGBoost version. An older build picked a different threshold and gave 77.0% recall at 55.3% precision. The headline figures are now computed by the deployed app, so the page and the model cannot disagree.</li>
+                <li>The logistic regression baseline has higher recall (79.1%). The tuned model wins on precision and F1, and I say so.</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="panel">
+              <h4>Precision, recall and F1 against the threshold</h4>
+              <div class="legend" aria-hidden="true"><span class="lr"><i></i>Recall</span><span class="lp"><i></i>Precision</span><span class="lf"><i></i>F1</span></div>
+              <svg viewBox="0 0 420 252" role="img" aria-label="Precision, recall and F1 against the decision threshold. At the chosen threshold of 0.595, recall is 73.5 percent, precision 57.9 percent and F1 0.648.">
+<g class="c-axis"><line class="c-grid" x1="40" x2="408" y1="208.0" y2="208.0"/><text x="32" y="212.0" text-anchor="end">0%</text><line class="c-grid" x1="40" x2="408" y1="161.0" y2="161.0"/><text x="32" y="165.0" text-anchor="end">25%</text><line class="c-grid" x1="40" x2="408" y1="114.0" y2="114.0"/><text x="32" y="118.0" text-anchor="end">50%</text><line class="c-grid" x1="40" x2="408" y1="67.0" y2="67.0"/><text x="32" y="71.0" text-anchor="end">75%</text><line class="c-grid" x1="40" x2="408" y1="20.0" y2="20.0"/><text x="32" y="24.0" text-anchor="end">100%</text><text x="40.0" y="225" text-anchor="middle">0.2</text><text x="153.2" y="225" text-anchor="middle">0.4</text><text x="266.5" y="225" text-anchor="middle">0.6</text><text x="379.7" y="225" text-anchor="middle">0.8</text><text x="224" y="246" text-anchor="middle">decision threshold</text></g>
+<line class="c-mark" x1="263.6" x2="263.6" y1="20" y2="208"/>
+<path class="c-line c-r" d="M40.0 27.5 L54.2 29.6 L68.3 31.1 L82.5 33.1 L96.6 34.6 L110.8 37.1 L124.9 41.1 L139.1 44.6 L153.2 48.1 L167.4 49.7 L181.5 52.2 L195.7 53.7 L209.8 57.2 L224.0 60.7 L238.2 63.2 L252.3 68.3 L266.5 72.8 L280.6 80.3 L294.8 88.9 L308.9 94.4 L323.1 100.9 L337.2 107.5 L351.4 119.5 L365.5 130.1 L379.7 142.7 L393.8 154.2 L408.0 164.3"/><path class="c-line c-p" d="M40.0 134.6 L54.2 132.8 L68.3 131.0 L82.5 128.6 L96.6 126.1 L110.8 125.0 L124.9 123.1 L139.1 120.7 L153.2 119.0 L167.4 117.0 L181.5 115.2 L195.7 112.4 L209.8 111.3 L224.0 110.0 L238.2 108.1 L252.3 104.3 L266.5 99.0 L280.6 99.0 L294.8 95.8 L308.9 90.6 L323.1 85.5 L337.2 81.4 L351.4 77.2 L365.5 74.3 L379.7 68.3 L393.8 68.3 L408.0 59.3"/><path class="c-line c-f" d="M40.0 103.7 L54.2 102.2 L68.3 100.7 L82.5 98.8 L96.6 96.7 L110.8 96.3 L124.9 95.4 L139.1 94.2 L153.2 93.7 L167.4 92.5 L181.5 91.7 L195.7 90.0 L209.8 90.1 L224.0 90.3 L238.2 89.8 L252.3 88.9 L266.5 87.3 L280.6 90.4 L294.8 92.4 L308.9 92.5 L323.1 93.8 L337.2 95.9 L351.4 102.5 L365.5 109.6 L379.7 119.0 L393.8 130.3 L408.0 140.4"/>
+<circle class="c-dot-r" cx="263.6" cy="69.8" r="4"/><circle class="c-dot-p" cx="263.6" cy="99.2" r="4"/><circle class="c-dot-f" cx="263.6" cy="86.2" r="4"/>
+<g class="c-axis"><text class="c-note" x="271.6" y="31">chosen: 0.595</text></g>
+</svg>
+              <div class="stats">
+                <div><b>73.5%</b><span>Recall</span></div>
+                <div><b>57.9%</b><span>Precision</span></div>
+                <div><b>0.648</b><span>F1</span></div>
+                <div><b>0.847</b><span>ROC AUC</span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <h4>Architecture</h4>
+              <ol class="flow"><li><span>7,043 customers</span></li><li><span>Feature engineering</span></li><li><span>5-model benchmark</span></li><li><span>Grid search</span></li><li><span>Threshold tuning</span></li><li><span>Per-customer drivers</span></li><li><span class="hl">Live Streamlit app</span></li></ol>
+              <p class="flow-note">Calling the riskiest 20% of customers reaches 51.3% of all churners, 2.57 times better than calling at random.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-reveal>
+        <div class="proj-top">
+          <div>
+            <h3>Stock Returns Forecasting</h3>
+            <p class="proj-one">An LSTM forecasting pipeline that I rebuilt after the first version failed on live data.</p>
+          </div>
+          <div class="proj-links"><a class="ext" href="https://github.com/vishalvanjani/stock-price-predict">GitHub</a></div>
+        </div>
+        <ul class="stack" aria-label="Technologies"><li class="tag">Python</li><li class="tag">TensorFlow</li><li class="tag">scikit-learn</li><li class="tag">pandas</li><li class="tag">FastAPI</li><li class="tag">Streamlit</li></ul>
+        <div class="proj-body">
+          <div>
+            <div class="block">
+              <h4>Problem</h4>
+              <p>My first model predicted absolute prices. It scored well on the test set and then failed on live data, returning prices that could not be real. The project became about finding out why and building a pipeline that fails loudly instead of quietly.</p>
+            </div>
+            <div class="block">
+              <h4>Key decisions</h4>
+              <ul>
+                <li><b>Model returns.</b> The network predicts the next day's return. The price is rebuilt from the last close.</li>
+                <li><b>No leakage.</b> The split is chronological, nothing is shuffled, and the scaler is fitted on training data only.</li>
+                <li><b>An inference contract.</b> The model, the scaler and their settings are saved together and checked against each other before any prediction.</li>
+                <li><b>Hard guards.</b> Every output is checked for finite values, a maximum return and a price explosion ratio before the API returns it.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>An honest result</h4>
+              <p>The model gets the direction of the next day's move right 50.6% of the time, which is about a coin flip. I present this as a reliability project. The value is in the validation and the serving path. It is not a trading signal.</p>
+            </div>
+          </div>
+          <div>
+            <div class="compare">
+              <div class="panel">
+                <h4 class="bad">First approach</h4>
+                <b>Predict the price</b>
+                <p>Live prices rose past the range the scaler had seen. Inputs saturated, and the predictions exploded.</p>
+              </div>
+              <div class="panel">
+                <h4 class="good">Final approach</h4>
+                <b>Predict the return</b>
+                <p>Returns stay in a stable range. Zero price explosions on the test set, and the same checks run at inference.</p>
+              </div>
+            </div>
+            <div class="panel" style="margin-top:14px">
+              <h4>Architecture</h4>
+              <ol class="flow"><li><span>Market data</span></li><li><span>Validate</span></li><li><span>Returns and moving averages</span></li><li><span>Scale on train only</span></li><li><span>30-day windows</span></li><li><span>LSTM</span></li><li><span>Output guards</span></li><li><span>FastAPI and Streamlit</span></li></ol>
+              <p class="flow-note">Re-fitting the scaler and changing the split only hid the symptom. Changing what the model predicts fixed the cause.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap sec-grid">
+    <div class="rail"><b>03</b><span class="label">About</span></div>
+    <div data-reveal>
+      <h2>Between the demo and the thing you can rely on.</h2>
+      <div class="about">
+        <p>I am in the final year of a B.Tech in Computer Science at Manipal Institute of Technology, Bengaluru, with a minor in Artificial Intelligence. Most of my work sits where machine learning meets backend engineering: retrieval pipelines, model evaluation, and the APIs and databases that carry them.</p>
+        <p>The part I find most interesting is the distance between a demo and a system someone can depend on. My churn model runs as a live app that anyone can try. My resume matcher has an eval harness, 30 automated tests and CI, because its first version looked right on sample data and was wrong on real resumes.</p>
+      </div>
+      <div class="ways">
+        <div><strong>Measure first</strong><p>Every model I ship has a baseline to beat and a number that says whether it did.</p></div>
+        <div><strong>Real data over sample data</strong><p>The defects worth finding show up when the system meets inputs I did not write.</p></div>
+        <div><strong>State the limits</strong><p>I write down what a system cannot do, next to what it can.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <div class="wrap sec-grid">
+    <div class="rail"><b>04</b><span class="label">Skills</span></div>
+    <div data-reveal>
+      <h2>Tools I have shipped with.</h2>
+      <p class="sec-intro">Only what appears in a linked project or in my internship.</p>
+      <div class="rows">
+        <div class="row">
+          <div class="row-key">AI and LLM systems</div>
+          <div>
+            <ul class="toks"><li>RAG</li><li>Embeddings and semantic search</li><li>LangGraph agent workflows</li><li>Structured outputs</li><li>Prompt design</li><li>LLM evals</li><li>Gemini API</li></ul>
+            <p class="seen">Shown in <a href="https://github.com/vishalvanjani/jd-match-agent">JD Match Agent</a></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-key">Machine learning</div>
+          <div>
+            <ul class="toks"><li>scikit-learn</li><li>XGBoost</li><li>LSTM with TensorFlow</li><li>pandas</li><li>NumPy</li><li>Feature engineering</li><li>Threshold tuning</li><li>Model evaluation</li></ul>
+            <p class="seen">Shown in <a href="https://github.com/vishalvanjani/customer-churn-retention-tool">Churn Engine</a>, <a href="https://github.com/vishalvanjani/stock-price-predict">Stock Forecasting</a> and <a href="https://github.com/vishalvanjani/Decision-Tree-Based-Trade-Pattern-Mining-Using-Renko-Dataset">Renko Pattern Mining</a></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-key">Languages</div>
+          <div>
+            <ul class="toks"><li>Python</li><li>SQL</li><li>TypeScript</li><li>JavaScript</li><li>Kotlin</li><li>Java</li></ul>
+            <p class="seen">Python and SQL across most projects. TypeScript in <a href="https://github.com/vishalvanjani/Driveline">DriveLine</a>, Kotlin in <a href="https://github.com/vishalvanjani/the-system-solo-fitness">Solo Fitness</a>, Java in a Spring Boot REST API (code not public).</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-key">Backend and data</div>
+          <div>
+            <ul class="toks"><li>FastAPI</li><li>REST APIs</li><li>PostgreSQL and pgvector</li><li>MySQL</li><li>SQLite</li><li>Express</li><li>Prisma</li></ul>
+            <p class="seen">Shown in <a href="https://github.com/vishalvanjani/jd-match-agent">JD Match Agent</a>, <a href="https://github.com/vishalvanjani/stock-price-predict">Stock Forecasting</a>, <a href="https://github.com/vishalvanjani/Driveline">DriveLine</a> and my internship</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-key">Tools</div>
+          <div>
+            <ul class="toks"><li>Git</li><li>GitHub Actions</li><li>pytest</li><li>Docker</li><li>Streamlit</li><li>n8n</li></ul>
+            <p class="seen">CI and Docker in <a href="https://github.com/vishalvanjani/jd-match-agent">JD Match Agent</a>. n8n in two workflow automations listed under GitHub.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="experience">
+  <div class="wrap sec-grid">
+    <div class="rail"><b>05</b><span class="label">Experience</span></div>
+    <div data-reveal>
+      <h2>Where I have worked.</h2>
+      <div class="rows">
+        <div class="row">
+          <div class="row-key">June to July 2026<small>Internship, Pune</small></div>
+          <div>
+            <h3>AI/ML Intern</h3>
+            <p class="org">Teknik Engineers. Billing, inventory, excise and accounting software for liquor distributors and retailers.</p>
+            <div class="block">
+              <ul>
+                <li>Queried and analysed application data in MySQL using JOINs, filtering, grouping and aggregates to build structured datasets for internal analysis and client reporting.</li>
+                <li>Ran validation and consistency checks on 10,000+ records and flagged missing, duplicate and inconsistent entries.</li>
+                <li>Cleaned and compiled datasets for AI/ML model training, keeping only records that passed the validation checks.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-key">Leadership<small>On campus</small></div>
+          <div>
+            <h3>Head of Finance, Falak Cultural Fest</h3>
+            <p class="org">Managed a Rs. 25 lakh budget for a fest with 3,000+ attendees and secured Rs. 7 lakh in sponsorships, 28% of the total.</p>
+            <h3 style="margin-top:20px">Treasurer, Chalchitra Film Club</h3>
+            <p class="org">Managed budgets and cost control for student films. Runner-up at a national competition hosted by IIT Kharagpur.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="education">
+  <div class="wrap sec-grid">
+    <div class="rail"><b>06</b><span class="label">Education</span></div>
+    <div data-reveal>
+      <h2>Education.</h2>
+      <div class="rows">
+        <div class="row">
+          <div class="row-key">2023 to 2027<small>Graduating May 2027</small></div>
+          <div>
+            <h3>B.Tech, Computer Science and Engineering</h3>
+            <p class="org">Manipal Institute of Technology, Bengaluru. Minor in Artificial Intelligence.</p>
+            <ul class="toks" style="margin-top:14px" aria-label="Relevant coursework"><li>Data Structures and Algorithms</li><li>Object-Oriented Programming</li><li>Database Management Systems</li><li>Operating Systems</li><li>Computer Networks</li></ul>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-key">Certifications</div>
+          <ul class="certs">
+            <li>Algorithmic Toolbox <span>UC San Diego</span></li>
+            <li>Database Structures and Management with MySQL <span>Meta</span></li>
+            <li>Introduction to Artificial Intelligence <span>IBM</span></li>
+            <li>AI Fluency <span>Anthropic</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="github">
+  <div class="wrap sec-grid">
+    <div class="rail"><b>07</b><span class="label">GitHub</span></div>
+    <div data-reveal>
+      <h2>More work, in the open.</h2>
+      <p class="sec-intro">Six more repositories worth a look. The three case studies above are on the same account.</p>
+      <div class="repos">
+<a class="repo" href="https://github.com/vishalvanjani/Driveline" data-repo="Driveline">
+<span class="repo-main"><span class="repo-name">DriveLine</span><span class="repo-desc">Dealership inventory and sales ledger. Purchases run inside a database transaction so two buyers cannot take the same unit. 38 backend tests.</span></span>
+<span class="repo-meta"><span class="repo-lang">TypeScript</span><span class="repo-date" data-date>Updated Oct 2026</span><span class="repo-stars" data-stars hidden></span></span>
+</a>
+<a class="repo" href="https://github.com/vishalvanjani/the-system-solo-fitness" data-repo="the-system-solo-fitness">
+<span class="repo-main"><span class="repo-name">The System: Solo Fitness</span><span class="repo-desc">Offline-first Android habit tracker with daily quests, XP and levels. Room database, Firebase sync and JUnit tests for the XP rules.</span></span>
+<span class="repo-meta"><span class="repo-lang">Kotlin</span><span class="repo-date" data-date>Updated Dec 2026</span><span class="repo-stars" data-stars hidden></span></span>
+</a>
+<a class="repo" href="https://github.com/vishalvanjani/AI-Autonomous-Email-Agent-n8n-main" data-repo="AI-Autonomous-Email-Agent-n8n-main">
+<span class="repo-main"><span class="repo-name">AI Email Agent</span><span class="repo-desc">An n8n workflow that classifies incoming email with LLaMA 3 on Groq, checks Google Calendar and drafts the reply.</span></span>
+<span class="repo-meta"><span class="repo-lang">n8n</span><span class="repo-date" data-date>Updated Jul 2026</span><span class="repo-stars" data-stars hidden></span></span>
+</a>
+<a class="repo" href="https://github.com/vishalvanjani/AI-Powered-Healthcare-Operations-Design-Automation-Using-n8n-main" data-repo="AI-Powered-Healthcare-Operations-Design-Automation-Using-n8n-main">
+<span class="repo-main"><span class="repo-name">Healthcare Pre-authorisation Workflow</span><span class="repo-desc">An event-based n8n workflow for insurance eligibility checks and AI-drafted pre-authorisation requests.</span></span>
+<span class="repo-meta"><span class="repo-lang">n8n</span><span class="repo-date" data-date>Updated Jul 2026</span><span class="repo-stars" data-stars hidden></span></span>
+</a>
+<a class="repo" href="https://github.com/vishalvanjani/Decision-Tree-Based-Trade-Pattern-Mining-Using-Renko-Dataset" data-repo="Decision-Tree-Based-Trade-Pattern-Mining-Using-Renko-Dataset">
+<span class="repo-main"><span class="repo-name">Renko Trade Pattern Mining</span><span class="repo-desc">Leakage-safe feature selection from 190 raw features, decision tree clustering, rule extraction and walk-forward validation.</span></span>
+<span class="repo-meta"><span class="repo-lang">Python</span><span class="repo-date" data-date>Updated Jul 2026</span><span class="repo-stars" data-stars hidden></span></span>
+</a>
+<a class="repo" href="https://github.com/vishalvanjani/trading-bot" data-repo="trading-bot">
+<span class="repo-main"><span class="repo-name">Binance Futures Testnet Bot</span><span class="repo-desc">A Python CLI that places market, limit and stop orders on the Binance Futures testnet, with input validation and structured logging.</span></span>
+<span class="repo-meta"><span class="repo-lang">Python</span><span class="repo-date" data-date>Updated Jul 2026</span><span class="repo-stars" data-stars hidden></span></span>
+</a>
+      </div>
+      <p class="gh-foot"><a class="ext" href="https://github.com/vishalvanjani">github.com/vishalvanjani</a><span class="label" id="gh-count" hidden></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap sec-grid">
+    <div class="rail"><b>08</b><span class="label">Contact</span></div>
+    <div data-reveal>
+      <h2>Hiring for January 2027?</h2>
+      <p class="sec-intro">I am looking for an AI, ML or software engineering internship from January to June 2027, in Bengaluru or remote. Email is the fastest way to reach me.</p>
+      <div class="mail">
+        <a href="mailto:vanjanivishal007@gmail.com" id="email">vanjanivishal007@gmail.com</a>
+        <button class="btn btn-sm" id="copy" type="button">Copy email</button>
+      </div>
+      <div class="links">
+        <a class="ext" href="https://linkedin.com/in/vishal-vanjani">LinkedIn</a>
+        <a class="ext" href="https://github.com/vishalvanjani">GitHub</a>
+        <a href="Vishal_Vanjani_Resume.pdf" download>Download resume (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Vishal Vanjani. Last updated December 2026.</span>
+    <span>Set in Geist. <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* Theme toggle. The choice is remembered when storage is available. */
+  var themeBtn = document.getElementById("theme");
+  themeBtn.addEventListener("click", function () {
+    var current = root.getAttribute("data-theme") ||
+      (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  /* Evidence filter. */
+  var chips = [].slice.call(document.querySelectorAll(".chip"));
+  var rows = [].slice.call(document.querySelectorAll(".req"));
+  var count = document.getElementById("count");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var role = chip.getAttribute("data-role");
+      var shown = 0;
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      rows.forEach(function (row) {
+        var match = role === "all" || row.getAttribute("data-roles").split(" ").indexOf(role) !== -1;
+        row.hidden = !match;
+        if (match) shown++;
+      });
+      count.textContent = shown + " of " + rows.length + " rows";
+    });
+  });
+
+  /* Copy email. */
+  var copyBtn = document.getElementById("copy");
+  copyBtn.addEventListener("click", function () {
+    var email = document.getElementById("email").textContent;
+    var done = function () { copyBtn.textContent = "Copied"; setTimeout(function () { copyBtn.textContent = "Copy email"; }, 1800); };
+    var manual = function () {
+      var range = document.createRange(); range.selectNodeContents(document.getElementById("email"));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      copyBtn.textContent = "Selected. Press Ctrl+C";
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(done, manual);
+    else manual();
+  });
+
+  /* Ease sections in the first time they enter the viewport. */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.06 });
+    [].forEach.call(document.querySelectorAll("[data-reveal]"), function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) io.observe(el);
+    });
+  }
+
+  /* Refresh repository details from the GitHub API. The static text stays if the request fails. */
+  function ago(iso) {
+    var days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+    if (days < 1) return "Updated today";
+    if (days < 2) return "Updated yesterday";
+    if (days < 31) return "Updated " + days + " days ago";
+    var months = Math.floor(days / 30.4);
+    return months < 12 ? "Updated " + months + (months === 1 ? " month ago" : " months ago") : "Updated over a year ago";
+  }
+  if (window.fetch) {
+    fetch("https://api.github.com/users/vishalvanjani/repos?per_page=100")
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (list) {
+        var byName = {};
+        list.forEach(function (repo) { byName[repo.name] = repo; });
+        [].forEach.call(document.querySelectorAll(".repo"), function (el) {
+          var repo = byName[el.getAttribute("data-repo")];
+          if (!repo) return;
+          if (repo.pushed_at) el.querySelector("[data-date]").textContent = ago(repo.pushed_at);
+          if (repo.stargazers_count > 0) {
+            var stars = el.querySelector("[data-stars]");
+            stars.textContent = repo.stargazers_count + (repo.stargazers_count === 1 ? " star" : " stars");
+            stars.hidden = false;
+          }
+        });
+        var total = document.getElementById("gh-count");
+        total.textContent = list.length + " public repositories";
+        total.hidden = false;
+      })
+      .catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
